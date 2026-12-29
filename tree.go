@@ -16,7 +16,7 @@ func writeTree(w io.Writer, dir string, showHidden bool, maxDepth int) error {
 	if err != nil {
 		return err
 	}
-	fmt.Fprintln(w, formatStyled(dirStyle, dir))
+	fmt.Fprintln(w, formatStyled(styles.kinds["dir"], dir))
 
 	var walk func(entries []Entry, prefix string, depth int)
 	walk = func(entries []Entry, prefix string, depth int) {

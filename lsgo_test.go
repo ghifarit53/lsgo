@@ -115,8 +115,8 @@ func TestSymlinks(t *testing.T) {
 	if !e.isSymlink || !e.isBroken || e.isEmpty {
 		t.Errorf("broken link: %+v", e)
 	}
-	if getStyle(e) != fileBrokenStyle {
-		t.Errorf("broken link should use fileBrokenStyle")
+	if getStyle(e) != styles.kinds["file_broken"] {
+		t.Errorf("broken link should use the file_broken style")
 	}
 }
 
@@ -134,13 +134,13 @@ func TestStyles(t *testing.T) {
 		name string
 		want FileStyle
 	}{
-		{"main.go", extStyle["go"]},
-		{"PHOTO.JPG", extStyle["jpg"]}, // case-insensitive extension
-		{"Makefile", nameStyle["makefile"]},
-		{"go.mod", nameStyle["go.mod"]}, // exact name beats extension
-		{"notes.unknownext", textStyle},
-		{"blob.unknownext", defaultStyle},
-		{"x.sh", fileExecutableStyle},
+		{"main.go", styles.exts["go"]},
+		{"PHOTO.JPG", styles.exts["jpg"]}, // case-insensitive extension
+		{"Makefile", styles.names["makefile"]},
+		{"go.mod", styles.names["go.mod"]}, // exact name beats extension
+		{"notes.unknownext", styles.kinds["text"]},
+		{"blob.unknownext", styles.kinds["default"]},
+		{"x.sh", styles.kinds["file_executable"]},
 	}
 	for _, tc := range tests {
 		if got := getStyle(entryFor(t, dir, tc.name)); got != tc.want {
@@ -154,10 +154,10 @@ func TestDirectoryStyles(t *testing.T) {
 		e    Entry
 		want FileStyle
 	}{
-		{Entry{isDirectory: true}, dirStyle},
-		{Entry{isDirectory: true, isEmpty: true}, dirEmptyStyle},
-		{Entry{isDirectory: true, isSymlink: true}, dirSymlinkStyle},
-		{Entry{isDirectory: true, isSymlink: true, isEmpty: true}, dirEmptySymlinkStyle},
+		{Entry{isDirectory: true}, styles.kinds["dir"]},
+		{Entry{isDirectory: true, isEmpty: true}, styles.kinds["dir_empty"]},
+		{Entry{isDirectory: true, isSymlink: true}, styles.kinds["dir_symlink"]},
+		{Entry{isDirectory: true, isSymlink: true, isEmpty: true}, styles.kinds["dir_empty_symlink"]},
 	}
 	for _, tc := range cases {
 		if got := getStyle(tc.e); got != tc.want {

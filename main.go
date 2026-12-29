@@ -58,6 +58,7 @@ func main() {
 	}
 
 	useColor = shouldColor()
+	styles.loadUserConfig(configPath(), os.Stderr)
 
 	st, err := os.Stat(target)
 	if err != nil {

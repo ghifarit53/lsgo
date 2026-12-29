@@ -1,0 +1,185 @@
+# lsgo default styles (embedded in the binary).
+# Your own file at ~/.config/lsgo/config.yaml is merged on top of this one:
+# entries you add or change win, everything else keeps the default.
+#
+# icon:  any string, usually a Nerd Font glyph
+# color: black red green yellow blue magenta cyan white
+
+# entry kinds (not looked up by name)
+kinds:
+  default: {icon: "󰈔", color: white}
+  text: {icon: "󰈙", color: white}
+  dir: {icon: "󰉋", color: blue}
+  dir_symlink: {icon: "󰉋", color: cyan}
+  dir_empty: {icon: "󰉖", color: blue}
+  dir_empty_symlink: {icon: "󰉖", color: cyan}
+  file_empty: {icon: "󰈤", color: white}
+  file_symlink: {icon: "󰌹", color: cyan}
+  file_broken: {icon: "󰌸", color: red}
+  file_executable: {icon: "", color: red}
+
+# exact file names, matched case-insensitively; beats extensions
+names:
+  "makefile": {icon: "󰒓", color: white}
+  "dockerfile": {icon: "󰒓", color: cyan}
+  "license": {icon: "󰈙", color: yellow}
+  "go.mod": {icon: "", color: blue}
+  "go.sum": {icon: "", color: blue}
+  ".gitignore": {icon: "󰒓", color: red}
+  ".gitattributes": {icon: "󰒓", color: red}
+  ".gitmodules": {icon: "󰒓", color: red}
+
+# file extensions without the dot, matched case-insensitively
+extensions:
+  # programming languages
+  "c": {icon: "", color: magenta}
+  "cpp": {icon: "", color: blue}
+  "cs": {icon: "", color: magenta}
+  "css": {icon: "", color: green}
+  "dart": {icon: "", color: cyan}
+  "ex": {icon: "", color: magenta}
+  "fnl": {icon: "", color: green}
+  "fnlm": {icon: "", color: green}
+  "fish": {icon: "󰐤", color: magenta}
+  "gd": {icon: "", color: blue}
+  "go": {icon: "", color: blue}
+  "h": {icon: "󰬏", color: blue}
+  "hh": {icon: "󰬏", color: blue}
+  "hpp": {icon: "󰬏", color: blue}
+  "hs": {icon: "", color: magenta}
+  "html": {icon: "", color: green}
+  "java": {icon: "", color: red}
+  "js": {icon: "", color: yellow}
+  "jsx": {icon: "", color: yellow}
+  "kt": {icon: "", color: magenta}
+  "kts": {icon: "", color: red}
+  "lua": {icon: "", color: blue}
+  "m": {icon: "󰬔", color: blue}
+  "perl": {icon: "", color: blue}
+  "php": {icon: "", color: magenta}
+  "py": {icon: "", color: yellow}
+  "r": {icon: "", color: blue}
+  "rb": {icon: "", color: red}
+  "rs": {icon: "", color: blue}
+  "sass": {icon: "", color: red}
+  "scala": {icon: "", color: red}
+  "sh": {icon: "󰐤", color: magenta}
+  "swift": {icon: "󰛥", color: red}
+  "ts": {icon: "", color: blue}
+  "typ": {icon: "", color: cyan}
+  "tsx": {icon: "", color: blue}
+  "vue": {icon: "", color: green}
+  "zsh": {icon: "󰐤", color: magenta}
+
+  # audio files
+  "aac": {icon: "󰝚", color: red}
+  "m4a": {icon: "󰝚", color: red}
+  "mp3": {icon: "󰝚", color: red}
+  "ogg": {icon: "󰝚", color: red}
+
+  "flac": {icon: "󱑽", color: red}
+  "opus": {icon: "󱑽", color: red}
+  "wav": {icon: "󱑽", color: red}
+
+  # video files
+  "3gp": {icon: "󰎁", color: red}
+  "flv": {icon: "󰎁", color: red}
+  "wmv": {icon: "󰎁", color: red}
+  "avi": {icon: "󰎁", color: red}
+  "mkv": {icon: "󰎁", color: red}
+  "mov": {icon: "󰎁", color: red}
+  "mp4": {icon: "󰎁", color: red}
+  "webm": {icon: "󰎁", color: red}
+
+  # image files
+  "bmp": {icon: "󰋩", color: blue}
+  "gif": {icon: "󰵸", color: blue}
+  "heic": {icon: "󰋩", color: blue}
+  "jpeg": {icon: "󰋩", color: blue}
+  "jpg": {icon: "󰋩", color: blue}
+  "png": {icon: "󰋩", color: blue}
+  "svg": {icon: "󰋩", color: blue}
+  "tif": {icon: "󰋩", color: blue}
+  "tiff": {icon: "󰋩", color: blue}
+  "webp": {icon: "󰋩", color: blue}
+
+  # icon files
+  "icns": {icon: "", color: blue}
+  "ico": {icon: "", color: blue}
+
+  # documents
+  "doc": {icon: "󰈬", color: blue}
+  "docx": {icon: "󰈬", color: blue}
+  "epub": {icon: "󰂺", color: green}
+  "md": {icon: "", color: white}
+  "mobi": {icon: "󰂺", color: green}
+  "odp": {icon: "󰈧", color: red}
+  "ods": {icon: "󰈛", color: green}
+  "odt": {icon: "󰈬", color: blue}
+  "pdf": {icon: "", color: red}
+  "ppt": {icon: "󰈧", color: red}
+  "pptx": {icon: "󰈧", color: red}
+  "rtf": {icon: "󱘍", color: white}
+  "tex": {icon: "", color: white}
+  "xls": {icon: "󰈛", color: green}
+  "xlsx": {icon: "󰈛", color: green}
+
+  # archives
+  "7z": {icon: "󰗄", color: green}
+  "bz2": {icon: "󰗄", color: green}
+  "gz": {icon: "󰗄", color: green}
+  "rar": {icon: "󰗄", color: green}
+  "tar": {icon: "󰗄", color: green}
+  "xz": {icon: "󰗄", color: green}
+  "zip": {icon: "󰗄", color: green}
+
+  # design graphics
+  "ai": {icon: "", color: red}
+  "blend": {icon: "", color: red}
+  "fbx": {icon: "󰆦", color: cyan}
+  "psd": {icon: "", color: blue}
+  "stl": {icon: "󰆦", color: cyan}
+
+  # disc image
+  "dmg": {icon: "󰻂", color: white}
+  "iso": {icon: "󰻂", color: white}
+
+  # font files
+  "otf": {icon: "", color: white}
+  "ttf": {icon: "", color: white}
+  "woff": {icon: "", color: white}
+  "woff2": {icon: "", color: white}
+
+  # console games
+  "gb": {icon: "󰺵", color: blue}
+  "gba": {icon: "󰺵", color: blue}
+  "gbc": {icon: "󰺵", color: blue}
+
+  # configuration files
+  "ini": {icon: "󰒓", color: white}
+  "plist": {icon: "󰒓", color: white}
+  "toml": {icon: "󰒓", color: white}
+  "xml": {icon: "󰗀", color: white}
+  "yaml": {icon: "󰒓", color: white}
+  "yml": {icon: "󰒓", color: white}
+  "env": {icon: "󰇽", color: yellow}
+
+  # text data
+  "csv": {icon: "󰸫", color: white}
+  "json": {icon: "", color: yellow}
+  "lock": {icon: "󰌾", color: yellow}
+
+  # misc
+  "apk": {icon: "", color: green}
+  "exe": {icon: "", color: blue}
+  "fit": {icon: "󰥛", color: red}
+  "gpx": {icon: "󰍒", color: green}
+  "ics": {icon: "", color: red}
+  "ipynb": {icon: "󰺂", color: blue}
+  "jar": {icon: "", color: blue}
+  "pkg": {icon: "󰏓", color: yellow}
+  "sav": {icon: "󰆓", color: blue}
+  "tcx": {icon: "󰍒", color: green}
+  "txt": {icon: "󰈙", color: white}
+
+  # useColor controls whether ANSI colors are printed; set in main.

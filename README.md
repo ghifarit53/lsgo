@@ -71,7 +71,29 @@ Icons are picked in this order:
 4. Content sniffing: unknown files that look like text get a text icon
 5. A generic file icon
 
-To add or change an icon, edit `extStyle` (extensions) or `nameStyle` (exact names) in `filestyle.go`.
+## Configuration
+
+All icons and colors live in [`config.default.yaml`](config.default.yaml), which is embedded in the binary. To add or change an icon without rebuilding, create your own file; it is merged on top of the defaults, so you only list what you want to change.
+
+Location, first match wins:
+
+1. `$LSGO_CONFIG`
+2. `$XDG_CONFIG_HOME/lsgo/config.yaml`
+3. `~/.config/lsgo/config.yaml`
+
+```yaml
+# ~/.config/lsgo/config.yaml
+extensions:
+  zig: {icon: "", color: yellow}   # new extension (leading dot and case don't matter)
+  go:  {color: red}                # change only the color, keep the default icon
+names:
+  justfile: {icon: "󰒓", color: cyan}  # exact file name, beats extensions
+kinds:
+  dir: {color: magenta}            # entry kinds, see config.default.yaml
+```
+
+- `icon` is any string, usually a Nerd Font glyph. `color` is one of `black red green yellow blue magenta cyan white`.
+- A missing config file is fine. A broken one prints a warning to stderr and lsgo falls back to the built-in styles; a single bad entry (unknown color, new entry without an icon) is skipped with a warning.
 
 ## Development
 

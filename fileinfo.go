@@ -21,7 +21,7 @@ type Entry struct {
 	isExecutable bool
 }
 
-// sortFileInfo sorts directories first, then by case-insensitive name.
+// sortEntries sorts directories first, then by case-insensitive name.
 func sortEntries(a []Entry) {
 	sort.Slice(a, func(i, j int) bool {
 		if a[i].isDirectory != a[j].isDirectory {
