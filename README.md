@@ -65,7 +65,7 @@ Colors are used only when stdout is a terminal, so `lsgo | grep foo` prints plai
 
 Icons are picked in this order:
 
-1. Entry kind: directory (empty / symlink variants), broken symlink, symlink, executable, empty file
+1. Entry kind: directory (empty / symlink variants), broken symlink, symlink, executable, empty file. Directories with a known extension, such as macOS `.app` bundles, get their own icon from `dir_extensions`
 2. Exact file name, e.g. `Makefile`, `Dockerfile`, `go.mod`, `.gitignore`
 3. File extension (case-insensitive), e.g. `.go`, `.PNG`
 4. Content sniffing: unknown files that look like text get a text icon
@@ -88,6 +88,8 @@ extensions:
   go:  {color: red}                # change only the color, keep the default icon
 names:
   justfile: {icon: "󰒓", color: cyan}  # exact file name, beats extensions
+dir_extensions:
+  framework: {icon: "󰆧", color: green}  # directories by extension, like .app bundles
 kinds:
   dir: {color: magenta}            # entry kinds, see config.default.yaml
 ```

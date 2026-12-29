@@ -28,6 +28,7 @@ type configFile struct {
 	Kinds      map[string]styleSpec `yaml:"kinds"`
 	Names      map[string]styleSpec `yaml:"names"`
 	Extensions map[string]styleSpec `yaml:"extensions"`
+	DirExts    map[string]styleSpec `yaml:"dir_extensions"`
 }
 
 // styleSet holds every icon/color lookup table.
@@ -35,6 +36,7 @@ type styleSet struct {
 	kinds map[string]FileStyle // keyed by kind, see kindNames
 	names map[string]FileStyle // lowercased exact file name
 	exts  map[string]FileStyle // lowercased extension without the dot
+	dirs  map[string]FileStyle // same, but for directories such as .app bundles
 }
 
 // kindNames are the keys allowed under "kinds".
@@ -64,6 +66,7 @@ func mustDefaultStyles() *styleSet {
 		kinds: map[string]FileStyle{},
 		names: map[string]FileStyle{},
 		exts:  map[string]FileStyle{},
+		dirs:  map[string]FileStyle{},
 	}
 	var warnings bytes.Buffer
 	if err := s.apply(defaultConfig, "built-in config", &warnings); err != nil {
@@ -169,9 +172,11 @@ func (s *styleSet) apply(data []byte, source string, warn io.Writer) error {
 	}
 	merge(s.kinds, "kinds", cf.Kinds, kindKey)
 	merge(s.names, "names", cf.Names, strings.ToLower)
-	merge(s.exts, "extensions", cf.Extensions, func(k string) string {
+	extKey := func(k string) string {
 		return strings.ToLower(strings.TrimPrefix(k, "."))
-	})
+	}
+	merge(s.exts, "extensions", cf.Extensions, extKey)
+	merge(s.dirs, "dir_extensions", cf.DirExts, extKey)
 	return nil
 }
 

@@ -1,6 +1,7 @@
 package main
 
 import (
+	"os"
 	"path/filepath"
 	"testing"
 )
@@ -48,5 +49,40 @@ func TestDirectoryStyles(t *testing.T) {
 		if got := getStyle(tc.e); got != tc.want {
 			t.Errorf("%+v: got %+v, want %+v", tc.e, got, tc.want)
 		}
+	}
+}
+
+func TestDirectoryExtensions(t *testing.T) {
+	dir := t.TempDir()
+	for _, d := range []string{"Safari.app", "Notes.APP", "folder.go", "Empty.app"} {
+		if err := os.Mkdir(filepath.Join(dir, d), 0o755); err != nil {
+			t.Fatal(err)
+		}
+	}
+	// give everything but Empty.app a child so only the extension decides
+	for _, d := range []string{"Safari.app", "Notes.APP", "folder.go"} {
+		write(t, filepath.Join(dir, d, "f"), "x", 0o644)
+	}
+
+	app := styles.dirs["app"]
+	if app.Icon == "" || app == styles.kinds["dir"] {
+		t.Fatalf("default config should define a distinct app style, got %+v", app)
+	}
+	for _, name := range []string{"Safari.app", "Notes.APP", "Empty.app"} {
+		if got := getStyle(entryFor(t, dir, name)); got != app {
+			t.Errorf("%s: got %+v, want app style", name, got)
+		}
+	}
+	// a directory is never styled by the *file* extension table
+	if got := getStyle(entryFor(t, dir, "folder.go")); got != styles.kinds["dir"] {
+		t.Errorf("folder.go: got %+v, want plain dir style", got)
+	}
+
+	// symlinks to bundles keep the symlink style
+	if err := os.Symlink(filepath.Join(dir, "Safari.app"), filepath.Join(dir, "link.app")); err != nil {
+		t.Skipf("symlinks unsupported: %v", err)
+	}
+	if got := getStyle(entryFor(t, dir, "link.app")); got != styles.kinds["dir_symlink"] {
+		t.Errorf("link.app: got %+v, want dir_symlink", got)
 	}
 }

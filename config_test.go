@@ -39,6 +39,9 @@ extensions:
   rs:      {icon: "R"}                  # override icon only
 names:
   Justfile: {icon: "J", color: cyan}
+dir_extensions:
+  ".Framework": {icon: "F", color: green}
+  app: {color: red}
 kinds:
   dir: {color: magenta}
 `)
@@ -56,6 +59,12 @@ kinds:
 	}
 	if got := s.names["justfile"]; got != (FileStyle{"J", Cyan}) {
 		t.Errorf("new name: %+v", got)
+	}
+	if got := s.dirs["framework"]; got != (FileStyle{"F", Green}) {
+		t.Errorf("new dir ext: %+v", got)
+	}
+	if got := s.dirs["app"]; got.Color != Red || got.Icon != mustDefaultStyles().dirs["app"].Icon {
+		t.Errorf("dir ext override: %+v", got)
 	}
 	if got := s.kinds["dir"]; got.Color != Magenta || got.Icon == "" {
 		t.Errorf("kind override: %+v", got)

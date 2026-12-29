@@ -29,6 +29,10 @@ names:
   ".gitattributes": {icon: "󰒓", color: red}
   ".gitmodules": {icon: "󰒓", color: red}
 
+# directories recognized by extension, e.g. macOS bundles; skipped for symlinks
+dir_extensions:
+  "app": {icon: "󰘳", color: magenta}
+
 # file extensions without the dot, matched case-insensitively
 extensions:
   # programming languages

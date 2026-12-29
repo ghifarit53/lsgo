@@ -26,6 +26,11 @@ func getStyle(e Entry) FileStyle {
 	k := styles.kinds
 
 	if e.isDirectory {
+		if !e.isSymlink && e.extension != "" {
+			if style, ok := styles.dirs[e.extension]; ok {
+				return style
+			}
+		}
 		switch {
 		case e.isSymlink && e.isEmpty:
 			return k["dir_empty_symlink"]
