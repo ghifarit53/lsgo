@@ -90,8 +90,8 @@ func TestDirectoryExtensions(t *testing.T) {
 
 func TestControlCharsInNames(t *testing.T) {
 	useColor = false
-	got := formatEntry(Entry{name: "a\x1b[2Jb\nc", extension: "txt"})
-	if strings.ContainsAny(got, "\x1b\n") {
+	got := formatEntry(Entry{name: "a\x1b[2Jb\nc\u202egpj.exe", extension: "txt"})
+	if strings.ContainsAny(got, "\x1b\n\u202e") {
 		t.Errorf("control characters leaked: %q", got)
 	}
 }
