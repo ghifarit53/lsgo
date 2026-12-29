@@ -2,7 +2,7 @@
 
 A tiny `ls` replacement written in Go that shows a [Nerd Font](https://www.nerdfonts.com/) icon and color for every entry.
 
-![lsgo screenshot](docs/screenshot.png)
+<img src="docs/screenshot.png" alt="lsgo screenshot" width="320">
 
 ## Requirements
 
@@ -80,3 +80,7 @@ go test ./...
 ```
 
 The screenshot above was generated from a demo directory with `CLICOLOR_FORCE=1 lsgo -a`.
+
+## License
+
+[MIT](LICENSE)
