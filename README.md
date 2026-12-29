@@ -26,19 +26,29 @@ go build -o lsgo .
 ## Usage
 
 ```
-lsgo [-a] [path]
+lsgo [-a] [-t] [-L depth] [path]
 ```
 
 | Argument | Description                                              |
 | -------- | -------------------------------------------------------- |
 | `path`   | Directory to list (default `.`). A file shows one entry. |
 | `-a`     | Include hidden files (names starting with `.`)           |
+| `-t`     | Show a tree of nested directories                        |
+| `-L n`   | Max tree depth (default `2`); implies `-t`               |
 
 ```sh
 lsgo              # current directory
 lsgo -a ~/code    # another directory, including hidden files
 lsgo main.go      # a single file
+lsgo -t           # tree: current directory plus one level inside
+lsgo -L 4 src     # tree of src, 4 levels deep
 ```
+
+Flags must come before the path.
+
+### Tree depth
+
+Depth counts the listed directory itself: `-L 1` is a plain listing, `-L 2` (the default) also shows the contents of each subdirectory, and so on. Symlinked directories are shown but never followed, so link loops can't happen.
 
 Directories are listed first, then files, each group sorted alphabetically (case-insensitive).
 

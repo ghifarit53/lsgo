@@ -29,11 +29,23 @@ func shouldColor() bool {
 
 func main() {
 	showHidden := flag.Bool("a", false, "Show hidden files")
+	tree := flag.Bool("t", false, "Show a tree of nested directories")
+	depth := flag.Int("L", defaultTreeDepth, "Max tree depth, counting the listed directory itself (implies -t)")
 	flag.Usage = func() {
-		fmt.Fprintln(os.Stderr, "usage: lsgo [-a] [path]")
+		fmt.Fprintln(os.Stderr, "usage: lsgo [-a] [-t] [-L depth] [path]")
 		flag.PrintDefaults()
 	}
 	flag.Parse()
+
+	flag.Visit(func(f *flag.Flag) {
+		if f.Name == "L" {
+			*tree = true
+		}
+	})
+	if *depth < 1 {
+		fmt.Fprintln(os.Stderr, "lsgo: -L must be at least 1")
+		os.Exit(2)
+	}
 
 	if flag.NArg() > 1 {
 		flag.Usage()
@@ -59,6 +71,13 @@ func main() {
 			fatal(err)
 		}
 		printIconFilename(e)
+		return
+	}
+
+	if *tree {
+		if err := writeTree(os.Stdout, target, *showHidden, *depth); err != nil {
+			fatal(err)
+		}
 		return
 	}
 

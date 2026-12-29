@@ -240,11 +240,18 @@ func getStyle(e Entry) FileStyle {
 	return defaultStyle
 }
 
-func printIconFilename(info Entry) {
-	style := getStyle(info)
+// formatStyled renders an icon and name using the given style.
+func formatStyled(style FileStyle, name string) string {
 	if !useColor {
-		fmt.Printf("%s %s\n", style.Icon, info.name)
-		return
+		return style.Icon + " " + name
 	}
-	fmt.Printf("%s%s %s%s\n", style.Color, style.Icon, Reset, info.name)
+	return style.Color + style.Icon + " " + Reset + name
+}
+
+func formatEntry(e Entry) string {
+	return formatStyled(getStyle(e), e.name)
+}
+
+func printIconFilename(e Entry) {
+	fmt.Println(formatEntry(e))
 }
