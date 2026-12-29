@@ -8,6 +8,7 @@ import (
 	"io"
 	"os"
 	"path/filepath"
+	"slices"
 	"sort"
 	"strings"
 
@@ -163,14 +164,13 @@ func (s *styleSet) apply(data []byte, source string, warn io.Writer) error {
 		}
 	}
 
-	kindKey := func(k string) string { return k }
 	for k := range cf.Kinds {
-		if !isKindName(k) {
+		if !slices.Contains(kindNames, k) {
 			fmt.Fprintf(warn, "lsgo: %s: kinds.%s: unknown kind, expected one of %s (skipped)\n", source, k, strings.Join(kindNames, ", "))
 			delete(cf.Kinds, k)
 		}
 	}
-	merge(s.kinds, "kinds", cf.Kinds, kindKey)
+	merge(s.kinds, "kinds", cf.Kinds, func(k string) string { return k })
 	merge(s.names, "names", cf.Names, strings.ToLower)
 	extKey := func(k string) string {
 		return strings.ToLower(strings.TrimPrefix(k, "."))
@@ -178,13 +178,4 @@ func (s *styleSet) apply(data []byte, source string, warn io.Writer) error {
 	merge(s.exts, "extensions", cf.Extensions, extKey)
 	merge(s.dirs, "dir_extensions", cf.DirExts, extKey)
 	return nil
-}
-
-func isKindName(k string) bool {
-	for _, n := range kindNames {
-		if n == k {
-			return true
-		}
-	}
-	return false
 }

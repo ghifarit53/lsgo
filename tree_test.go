@@ -32,7 +32,7 @@ func TestWriteTree(t *testing.T) {
 	}
 	line := func(prefix string, e Entry) string { return prefix + formatEntry(e) + "\n" }
 	d := func(n string) Entry { return Entry{name: n, isDirectory: true} }
-	f := func(n string) Entry { return Entry{name: n, extension: "txt", size: 1} }
+	f := func(n string) Entry { return Entry{name: n, extension: "txt"} }
 
 	// depth 1: just the top level, no nesting
 	want := line("├── ", d("a")) + line("└── ", f("top.txt"))

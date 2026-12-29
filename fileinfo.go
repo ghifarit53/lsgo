@@ -16,7 +16,6 @@ type Entry struct {
 	isBroken     bool // symlink whose target does not exist
 	isDirectory  bool
 	isEmpty      bool
-	size         int64
 	extension    string // lowercased, without the leading dot
 	isExecutable bool
 }
@@ -62,7 +61,7 @@ func newEntry(dir, name string, fi os.FileInfo) Entry {
 	}
 
 	mode := fi.Mode()
-	e.size = fi.Size()
+	size := fi.Size()
 	e.isDirectory = mode.IsDir()
 	e.isSymlink = mode&os.ModeSymlink != 0
 	e.isExecutable = mode.IsRegular() && mode&0111 != 0
@@ -71,7 +70,7 @@ func newEntry(dir, name string, fi os.FileInfo) Entry {
 		// follow the link to find out what it points to
 		if st, err := os.Stat(e.path); err == nil {
 			e.isDirectory = st.IsDir()
-			e.size = st.Size()
+			size = st.Size()
 		} else {
 			e.isBroken = true
 		}
@@ -85,7 +84,7 @@ func newEntry(dir, name string, fi os.FileInfo) Entry {
 			}
 			f.Close()
 		}
-	} else if !e.isBroken && e.size == 0 {
+	} else if !e.isBroken && size == 0 {
 		e.isEmpty = true
 	}
 
