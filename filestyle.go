@@ -75,13 +75,14 @@ var readsText = isTextFile
 // useColor controls whether ANSI colors are printed; set in main.
 var useColor = true
 
-// safeName replaces control characters (escape codes, newlines) and invisible
-// format characters (such as the right-to-left override U+202E) with "?", so a
-// crafted file name cannot drive the terminal, fake extra lines or spoof an
-// extension.
+// safeName replaces control characters (escape codes, newlines) and the
+// bidirectional override and isolate characters (U+202A-202E, U+2066-2069)
+// with "?", so a crafted file name cannot drive the terminal, fake extra lines
+// or spoof an extension. Other invisible characters, such as the zero-width
+// joiners used in emoji and Persian, are legitimate and stay.
 func safeName(name string) string {
 	return strings.Map(func(r rune) rune {
-		if unicode.IsControl(r) || unicode.Is(unicode.Cf, r) {
+		if unicode.IsControl(r) || r >= 0x202A && r <= 0x202E || r >= 0x2066 && r <= 0x2069 {
 			return '?'
 		}
 		return r

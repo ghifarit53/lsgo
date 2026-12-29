@@ -113,3 +113,11 @@ func TestDatalessFilesAreNotSniffed(t *testing.T) {
 		t.Errorf("dataless file: got %+v, want default style (no read)", got)
 	}
 }
+
+func TestLegitimateInvisibleCharsStay(t *testing.T) {
+	for _, n := range []string{"👨‍👩‍👧 family.txt", "می‌خواهم.txt", "a\u200eb"} {
+		if got := safeName(n); got != n {
+			t.Errorf("safeName(%q) = %q, want it unchanged", n, got)
+		}
+	}
+}
