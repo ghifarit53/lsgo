@@ -41,6 +41,7 @@ var fileStyle = map[string]FileStyle{
 	"dart":  {"", Cyan},
 	"ex":    {"", Magenta},
 	"fnl":   {"", Green},
+	"fnlm":  {"", Green},
 	"fish":  {"󰐤", Magenta},
 	"gd":    {"", Blue},
 	"go":    {"", Blue},
