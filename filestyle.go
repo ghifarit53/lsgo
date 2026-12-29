@@ -3,6 +3,7 @@ package main
 import (
 	"fmt"
 	"strings"
+	"unicode"
 )
 
 const (
@@ -68,8 +69,20 @@ func getStyle(e Entry) FileStyle {
 // useColor controls whether ANSI colors are printed; set in main.
 var useColor = true
 
+// safeName replaces control characters (escape codes, newlines) with "?" so a
+// crafted file name cannot drive the terminal or fake extra lines.
+func safeName(name string) string {
+	return strings.Map(func(r rune) rune {
+		if unicode.IsControl(r) {
+			return '?'
+		}
+		return r
+	}, name)
+}
+
 // formatStyled renders an icon and name using the given style.
 func formatStyled(style FileStyle, name string) string {
+	name = safeName(name)
 	if !useColor {
 		return style.Icon + " " + name
 	}

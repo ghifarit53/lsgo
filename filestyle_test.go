@@ -3,6 +3,7 @@ package main
 import (
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 )
 
@@ -84,5 +85,13 @@ func TestDirectoryExtensions(t *testing.T) {
 	}
 	if got := getStyle(entryFor(t, dir, "link.app")); got != styles.kinds["dir_symlink"] {
 		t.Errorf("link.app: got %+v, want dir_symlink", got)
+	}
+}
+
+func TestControlCharsInNames(t *testing.T) {
+	useColor = false
+	got := formatEntry(Entry{name: "a\x1b[2Jb\nc", extension: "txt"})
+	if strings.ContainsAny(got, "\x1b\n") {
+		t.Errorf("control characters leaked: %q", got)
 	}
 }
