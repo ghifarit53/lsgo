@@ -18,6 +18,7 @@ type Entry struct {
 	isEmpty      bool
 	extension    string // lowercased, without the leading dot
 	isExecutable bool
+	isDataless   bool // content is online-only; reading it would download it
 }
 
 // sortEntries sorts directories first, then by case-insensitive name.
@@ -65,6 +66,7 @@ func newEntry(dir, name string, fi os.FileInfo) Entry {
 	e.isDirectory = mode.IsDir()
 	e.isSymlink = mode&os.ModeSymlink != 0
 	e.isExecutable = mode.IsRegular() && mode&0111 != 0
+	e.isDataless = isDataless(fi)
 
 	if e.isSymlink {
 		// follow the link to find out what it points to

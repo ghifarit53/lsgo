@@ -60,7 +60,8 @@ func getStyle(e Entry) FileStyle {
 	if style, ok := styles.exts[e.extension]; ok && e.extension != "" {
 		return style
 	}
-	if isText, err := isTextFile(e.path); err == nil && isText {
+	// never read online-only files: that would download them
+	if isText, err := isTextFile(e.path); !e.isDataless && err == nil && isText {
 		return k["text"]
 	}
 	return k["default"]

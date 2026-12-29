@@ -95,3 +95,16 @@ func TestControlCharsInNames(t *testing.T) {
 		t.Errorf("control characters leaked: %q", got)
 	}
 }
+
+func TestDatalessFilesAreNotSniffed(t *testing.T) {
+	dir := t.TempDir()
+	write(t, filepath.Join(dir, "notes.unknownext"), "plain text", 0o644)
+	e := entryFor(t, dir, "notes.unknownext")
+	if got := getStyle(e); got != styles.kinds["text"] {
+		t.Fatalf("local file: got %+v, want text style", got)
+	}
+	e.isDataless = true
+	if got := getStyle(e); got != styles.kinds["default"] {
+		t.Errorf("dataless file: got %+v, want default style (no read)", got)
+	}
+}

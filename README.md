@@ -68,7 +68,7 @@ Icons are picked in this order:
 1. Entry kind: directory (empty / symlink variants), broken symlink, symlink, executable, empty file. Directories with a known extension, such as macOS `.app` bundles, get their own icon from `dir_extensions`
 2. Exact file name, e.g. `Makefile`, `Dockerfile`, `go.mod`, `.gitignore`
 3. File extension (case-insensitive), e.g. `.go`, `.PNG`
-4. Content sniffing: unknown files that look like text get a text icon
+4. Content sniffing: unknown files that look like text get a text icon. Online-only cloud files (iCloud Drive and the like, macOS) are never read, so they are not downloaded
 5. A generic file icon
 
 ## Configuration
