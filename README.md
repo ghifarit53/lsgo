@@ -58,7 +58,7 @@ Colors are used only when stdout is a terminal, so `lsgo | grep foo` prints plai
 
 | Variable            | Effect                               |
 | ------------------- | ------------------------------------ |
-| `NO_COLOR`          | Disable colors                       |
+| `NO_COLOR`          | Disable colors (any non-empty value)                      |
 | `CLICOLOR_FORCE=1`  | Force colors even when not a TTY     |
 
 ## Icons

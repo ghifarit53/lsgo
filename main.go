@@ -14,10 +14,10 @@ func fatal(err error) {
 // shouldColor reports whether ANSI colors should be emitted: never with
 // NO_COLOR, always with CLICOLOR_FORCE, otherwise only when stdout is a terminal.
 func shouldColor() bool {
-	if _, ok := os.LookupEnv("NO_COLOR"); ok {
+	if os.Getenv("NO_COLOR") != "" {
 		return false
 	}
-	if os.Getenv("CLICOLOR_FORCE") != "" && os.Getenv("CLICOLOR_FORCE") != "0" {
+	if f := os.Getenv("CLICOLOR_FORCE"); f != "" && f != "0" {
 		return true
 	}
 	st, err := os.Stdout.Stat()
