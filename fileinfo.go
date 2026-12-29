@@ -5,31 +5,33 @@ import (
 	"net/http"
 	"os"
 	"path/filepath"
+	"sort"
 	"strings"
 )
 
 type FileInfo struct {
-	name         string
+	name         string // display name (base name)
+	path         string // path used for filesystem access
 	isSymlink    bool
 	isDirectory  bool
 	isEmpty      bool
 	size         int64
-	extension    string
+	extension    string // lowercased, without the leading dot
 	isExecutable bool
 }
 
-type ByDirectoryAndName []FileInfo
-
-func (a ByDirectoryAndName) Len() int      { return len(a) }
-func (a ByDirectoryAndName) Swap(i, j int) { a[i], a[j] = a[j], a[i] }
-func (a ByDirectoryAndName) Less(i, j int) bool {
-	if a[i].isDirectory && !a[j].isDirectory {
-		return true
-	} else if !a[i].isDirectory && a[j].isDirectory {
-		return false
-	} else {
+// sortFileInfo sorts directories first, then by case-insensitive name.
+func sortFileInfo(a []FileInfo) {
+	sort.Slice(a, func(i, j int) bool {
+		if a[i].isDirectory != a[j].isDirectory {
+			return a[i].isDirectory
+		}
+		li, lj := strings.ToLower(a[i].name), strings.ToLower(a[j].name)
+		if li != lj {
+			return li < lj
+		}
 		return a[i].name < a[j].name
-	}
+	})
 }
 
 func isTextFile(path string) (bool, error) {
@@ -39,23 +41,23 @@ func isTextFile(path string) (bool, error) {
 	}
 	defer f.Close()
 
-	// Read up to 512 bytes (DetectContentType uses at most 512 bytes)
+	// DetectContentType uses at most 512 bytes
 	buf := make([]byte, 512)
 	n, err := f.Read(buf)
 	if err != nil && err != io.EOF {
 		return false, err
 	}
 
-	mimeType := http.DetectContentType(buf[:n])
-	// MIME type for plain text is usually "text/plain; charset=utf-8"
-	return mimeType == "text/plain; charset=utf-8" || mimeType[:5] == "text/", nil
+	return strings.HasPrefix(http.DetectContentType(buf[:n]), "text/"), nil
 }
 
-func getFileInfo(path string) FileInfo {
-	var info FileInfo
-	info.name = path
+func getFileInfo(dir, name string) FileInfo {
+	info := FileInfo{
+		name: name,
+		path: filepath.Join(dir, name),
+	}
 
-	fi, err := os.Lstat(path)
+	fi, err := os.Lstat(info.path)
 	if err != nil {
 		// unreadable file, just return name
 		return info
@@ -63,42 +65,38 @@ func getFileInfo(path string) FileInfo {
 
 	mode := fi.Mode()
 	info.size = fi.Size()
-	info.isExecutable = (mode & 0111) != 0
 	info.isDirectory = mode.IsDir()
-	info.extension = strings.TrimPrefix(filepath.Ext(path), ".")
+	info.isSymlink = mode&os.ModeSymlink != 0
+	info.isExecutable = mode.IsRegular() && mode&0111 != 0
+	info.extension = strings.ToLower(strings.TrimPrefix(filepath.Ext(name), "."))
 
-	// check for symlink
-	if mode&os.ModeSymlink != 0 {
-		info.isSymlink = true
-		if realPath, err := filepath.EvalSymlinks(path); err == nil {
-			if st, err := os.Stat(realPath); err == nil {
-				info.isDirectory = st.IsDir()
-				info.size = st.Size()
-			}
+	if info.isSymlink {
+		// follow the link to find out what it points to
+		if st, err := os.Stat(info.path); err == nil {
+			info.isDirectory = st.IsDir()
+			info.size = st.Size()
 		}
 	}
 
 	if info.isDirectory {
 		// check emptiness by reading just 1 entry
-		if f, err := os.Open(path); err == nil {
-			defer f.Close()
+		if f, err := os.Open(info.path); err == nil {
 			if _, err := f.Readdirnames(1); err == io.EOF {
 				info.isEmpty = true
 			}
+			f.Close()
 		}
-	} else {
-		if info.size == 0 {
-			info.isEmpty = true
-		}
+	} else if info.size == 0 {
+		info.isEmpty = true
 	}
 
 	return info
 }
 
-func createFileInfoArray(files []string) []FileInfo {
+func createFileInfoArray(dir string, files []string) []FileInfo {
 	arr := make([]FileInfo, len(files))
 	for i, f := range files {
-		arr[i] = getFileInfo(f)
+		arr[i] = getFileInfo(dir, f)
 	}
 	return arr
 }

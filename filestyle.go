@@ -1,6 +1,9 @@
 package main
 
-import "fmt"
+import (
+	"fmt"
+	"strings"
+)
 
 const (
 	Reset   = "\033[0m"
@@ -184,6 +187,21 @@ var fileStyle = map[string]FileStyle{
 	"txt":   {"󰈙", White},
 }
 
+// useColor controls whether ANSI colors are printed; set in main.
+var useColor = true
+
+// styles for well-known files, matched by lowercased exact name
+var nameStyle = map[string]FileStyle{
+	"makefile":       {"󰒓", White},
+	"dockerfile":     {"󰒓", Cyan},
+	"license":        {"󰈙", Yellow},
+	"go.mod":         {"", Blue},
+	"go.sum":         {"", Blue},
+	".gitignore":     {"󰒓", Red},
+	".gitattributes": {"󰒓", Red},
+	".gitmodules":    {"󰒓", Red},
+}
+
 func getStyle(info FileInfo) FileStyle {
 	key := "default"
 
@@ -204,9 +222,11 @@ func getStyle(info FileInfo) FileStyle {
 			key = "file_executable"
 		} else if info.isEmpty {
 			key = "file_empty"
-		} else if style, ok := fileStyle[info.extension]; ok {
+		} else if style, ok := nameStyle[strings.ToLower(info.name)]; ok {
 			return style
-		} else if isText, err := isTextFile(info.name); err == nil && isText {
+		} else if style, ok := fileStyle[info.extension]; ok && info.extension != "" {
+			return style
+		} else if isText, err := isTextFile(info.path); err == nil && isText {
 			key = "txt"
 		}
 	}
@@ -216,5 +236,9 @@ func getStyle(info FileInfo) FileStyle {
 
 func printIconFilename(info FileInfo) {
 	style := getStyle(info)
+	if !useColor {
+		fmt.Printf("%s %s\n", style.Icon, info.name)
+		return
+	}
 	fmt.Printf("%s%s %s%s\n", style.Color, style.Icon, Reset, info.name)
 }
