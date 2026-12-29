@@ -20,14 +20,31 @@ kinds:
 
 # exact file names, matched case-insensitively; beats extensions
 names:
-  "makefile": {icon: "󰒓", color: white}
-  "dockerfile": {icon: "󰒓", color: cyan}
+  "makefile": {icon: "󰒓", color: yellow}
+  "dockerfile": {icon: "", color: blue}
   "license": {icon: "󰈙", color: yellow}
   "go.mod": {icon: "", color: blue}
   "go.sum": {icon: "", color: blue}
-  ".gitignore": {icon: "󰒓", color: red}
+  ".gitignore": {icon: "", color: red}
   ".gitattributes": {icon: "󰒓", color: red}
   ".gitmodules": {icon: "󰒓", color: red}
+  "readme": {icon: "", color: white}
+  "readme.md": {icon: "", color: white}
+  "changelog.md": {icon: "", color: white}
+  "package.json": {icon: "", color: red}
+  "package-lock.json": {icon: "", color: yellow}
+  "cargo.toml": {icon: "", color: red}
+  "cargo.lock": {icon: "", color: yellow}
+  ".editorconfig": {icon: "", color: white}
+  "cmakelists.txt": {icon: "", color: green}
+  "justfile": {icon: "󰒓", color: yellow}
+  "docker-compose.yml": {icon: "", color: blue}
+  "docker-compose.yaml": {icon: "", color: blue}
+  ".dockerignore": {icon: "", color: blue}
+  ".zshrc": {icon: "󰨤", color: magenta}
+  ".bashrc": {icon: "󰨤", color: magenta}
+  ".zprofile": {icon: "󰨤", color: magenta}
+  ".gitconfig": {icon: "", color: red}
 
 # directories recognized by extension, e.g. macOS bundles; skipped for symlinks
 dir_extensions:
@@ -36,10 +53,10 @@ dir_extensions:
 # file extensions without the dot, matched case-insensitively
 extensions:
   # programming languages
-  "c": {icon: "", color: magenta}
+  "c": {icon: "", color: blue}
   "cpp": {icon: "", color: blue}
   "cs": {icon: "", color: magenta}
-  "css": {icon: "", color: green}
+  "css": {icon: "", color: blue}
   "dart": {icon: "", color: cyan}
   "ex": {icon: "", color: magenta}
   "fnl": {icon: "", color: green}
@@ -47,9 +64,9 @@ extensions:
   "fish": {icon: "󰐤", color: magenta}
   "gd": {icon: "", color: blue}
   "go": {icon: "", color: blue}
-  "h": {icon: "󰬏", color: blue}
-  "hh": {icon: "󰬏", color: blue}
-  "hpp": {icon: "󰬏", color: blue}
+  "h": {icon: "󰬏", color: magenta}
+  "hh": {icon: "󰬏", color: magenta}
+  "hpp": {icon: "󰬏", color: magenta}
   "hs": {icon: "", color: magenta}
   "html": {icon: "", color: green}
   "java": {icon: "", color: red}
@@ -65,7 +82,7 @@ extensions:
   "r": {icon: "", color: blue}
   "rb": {icon: "", color: red}
   "rs": {icon: "", color: blue}
-  "sass": {icon: "", color: red}
+  "sass": {icon: "", color: magenta}
   "scala": {icon: "", color: red}
   "sh": {icon: "󰐤", color: magenta}
   "swift": {icon: "󰛥", color: red}
@@ -74,38 +91,64 @@ extensions:
   "tsx": {icon: "", color: blue}
   "vue": {icon: "", color: green}
   "zsh": {icon: "󰐤", color: magenta}
+  "zig": {icon: "", color: yellow}
+  "nim": {icon: "", color: yellow}
+  "clj": {icon: "", color: green}
+  "erl": {icon: "", color: red}
+  "elm": {icon: "", color: cyan}
+  "ml": {icon: "", color: yellow}
+  "jl": {icon: "", color: magenta}
+  "el": {icon: "", color: magenta}
+  "vim": {icon: "", color: green}
+  "nix": {icon: "", color: cyan}
+  "svelte": {icon: "", color: red}
+  "scss": {icon: "", color: magenta}
+  "less": {icon: "", color: blue}
+  "mjs": {icon: "", color: yellow}
+  "cjs": {icon: "", color: yellow}
+  "mdx": {icon: "", color: white}
+  "bash": {icon: "󰨊", color: magenta}
+  "ps1": {icon: "󰨊", color: blue}
+  "bat": {icon: "", color: white}
+  "sql": {icon: "", color: cyan}
+  "graphql": {icon: "", color: magenta}
+  "gradle": {icon: "", color: cyan}
+  "cmake": {icon: "", color: green}
+  "tf": {icon: "󱁢", color: magenta}
+  "hcl": {icon: "󱁢", color: magenta}
+  "wasm": {icon: "", color: magenta}
 
   # audio files
-  "aac": {icon: "󰝚", color: red}
-  "m4a": {icon: "󰝚", color: red}
-  "mp3": {icon: "󰝚", color: red}
-  "ogg": {icon: "󰝚", color: red}
+  "aac": {icon: "󰝚", color: cyan}
+  "m4a": {icon: "󰝚", color: cyan}
+  "mp3": {icon: "󰝚", color: cyan}
+  "ogg": {icon: "󰝚", color: cyan}
 
-  "flac": {icon: "󱑽", color: red}
-  "opus": {icon: "󱑽", color: red}
-  "wav": {icon: "󱑽", color: red}
+  "flac": {icon: "󱑽", color: cyan}
+  "opus": {icon: "󱑽", color: cyan}
+  "wav": {icon: "󱑽", color: cyan}
 
   # video files
-  "3gp": {icon: "󰎁", color: red}
-  "flv": {icon: "󰎁", color: red}
-  "wmv": {icon: "󰎁", color: red}
-  "avi": {icon: "󰎁", color: red}
-  "mkv": {icon: "󰎁", color: red}
-  "mov": {icon: "󰎁", color: red}
-  "mp4": {icon: "󰎁", color: red}
-  "webm": {icon: "󰎁", color: red}
+  "3gp": {icon: "󰎁", color: magenta}
+  "flv": {icon: "󰎁", color: magenta}
+  "wmv": {icon: "󰎁", color: magenta}
+  "avi": {icon: "󰎁", color: magenta}
+  "mkv": {icon: "󰎁", color: magenta}
+  "mov": {icon: "󰎁", color: magenta}
+  "mp4": {icon: "󰎁", color: magenta}
+  "webm": {icon: "󰎁", color: magenta}
 
   # image files
   "bmp": {icon: "󰋩", color: blue}
-  "gif": {icon: "󰵸", color: blue}
-  "heic": {icon: "󰋩", color: blue}
+  "gif": {icon: "󰵸", color: magenta}
+  "heic": {icon: "󰋩", color: cyan}
   "jpeg": {icon: "󰋩", color: blue}
   "jpg": {icon: "󰋩", color: blue}
   "png": {icon: "󰋩", color: blue}
-  "svg": {icon: "󰋩", color: blue}
+  "svg": {icon: "󰋩", color: yellow}
   "tif": {icon: "󰋩", color: blue}
   "tiff": {icon: "󰋩", color: blue}
-  "webp": {icon: "󰋩", color: blue}
+  "webp": {icon: "󰋩", color: cyan}
 
   # icon files
   "icns": {icon: "", color: blue}
@@ -129,13 +172,13 @@ extensions:
   "xlsx": {icon: "󰈛", color: green}
 
   # archives
-  "7z": {icon: "󰗄", color: green}
-  "bz2": {icon: "󰗄", color: green}
-  "gz": {icon: "󰗄", color: green}
-  "rar": {icon: "󰗄", color: green}
-  "tar": {icon: "󰗄", color: green}
-  "xz": {icon: "󰗄", color: green}
-  "zip": {icon: "󰗄", color: green}
+  "7z": {icon: "󰗄", color: yellow}
+  "bz2": {icon: "󰗄", color: yellow}
+  "gz": {icon: "󰗄", color: yellow}
+  "rar": {icon: "󰗄", color: yellow}
+  "tar": {icon: "󰗄", color: yellow}
+  "xz": {icon: "󰗄", color: yellow}
+  "zip": {icon: "󰗄", color: yellow}
 
   # design graphics
   "ai": {icon: "", color: red}
@@ -145,14 +188,14 @@ extensions:
   "stl": {icon: "󰆦", color: cyan}
 
   # disc image
-  "dmg": {icon: "󰻂", color: white}
-  "iso": {icon: "󰻂", color: white}
+  "dmg": {icon: "󰻂", color: yellow}
+  "iso": {icon: "󰻂", color: yellow}
 
   # font files
-  "otf": {icon: "", color: white}
-  "ttf": {icon: "", color: white}
-  "woff": {icon: "", color: white}
-  "woff2": {icon: "", color: white}
+  "otf": {icon: "", color: magenta}
+  "ttf": {icon: "", color: magenta}
+  "woff": {icon: "", color: magenta}
+  "woff2": {icon: "", color: magenta}
 
   # console games
   "gb": {icon: "󰺵", color: blue}
@@ -160,16 +203,16 @@ extensions:
   "gbc": {icon: "󰺵", color: blue}
 
   # configuration files
-  "ini": {icon: "󰒓", color: white}
-  "plist": {icon: "󰒓", color: white}
-  "toml": {icon: "󰒓", color: white}
-  "xml": {icon: "󰗀", color: white}
-  "yaml": {icon: "󰒓", color: white}
-  "yml": {icon: "󰒓", color: white}
+  "ini": {icon: "󰒓", color: cyan}
+  "plist": {icon: "󰒓", color: cyan}
+  "toml": {icon: "󰒓", color: cyan}
+  "xml": {icon: "󰗀", color: yellow}
+  "yaml": {icon: "󰒓", color: cyan}
+  "yml": {icon: "󰒓", color: cyan}
   "env": {icon: "󰇽", color: yellow}
 
   # text data
-  "csv": {icon: "󰸫", color: white}
+  "csv": {icon: "󰸫", color: green}
   "json": {icon: "", color: yellow}
   "lock": {icon: "󰌾", color: yellow}
 
@@ -185,5 +228,24 @@ extensions:
   "sav": {icon: "󰆓", color: blue}
   "tcx": {icon: "󰍒", color: green}
   "txt": {icon: "󰈙", color: white}
+
+  # logs, databases, keys, libraries
+  "log": {icon: "", color: white}
+  "diff": {icon: "", color: green}
+  "patch": {icon: "", color: green}
+  "db": {icon: "", color: cyan}
+  "sqlite": {icon: "", color: cyan}
+  "sqlite3": {icon: "", color: cyan}
+  "pem": {icon: "", color: yellow}
+  "key": {icon: "", color: yellow}
+  "crt": {icon: "", color: yellow}
+  "dylib": {icon: "", color: cyan}
+  "so": {icon: "", color: cyan}
+  "dll": {icon: "", color: cyan}
+  "pages": {icon: "󰈦", color: blue}
+  "numbers": {icon: "󰈛", color: green}
+  "avif": {icon: "󰋩", color: cyan}
+  "aiff": {icon: "󰝚", color: cyan}
+  "m4v": {icon: "󰎁", color: magenta}
 
   # useColor controls whether ANSI colors are printed; set in main.
