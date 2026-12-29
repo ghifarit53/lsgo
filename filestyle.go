@@ -61,11 +61,16 @@ func getStyle(e Entry) FileStyle {
 		return style
 	}
 	// never read online-only files: that would download them
-	if isText, err := isTextFile(e.path); !e.isDataless && err == nil && isText {
-		return k["text"]
+	if !e.isDataless {
+		if isText, err := readsText(e.path); err == nil && isText {
+			return k["text"]
+		}
 	}
 	return k["default"]
 }
+
+// readsText is a variable so tests can check that a file is not read.
+var readsText = isTextFile
 
 // useColor controls whether ANSI colors are printed; set in main.
 var useColor = true

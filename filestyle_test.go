@@ -104,6 +104,11 @@ func TestDatalessFilesAreNotSniffed(t *testing.T) {
 		t.Fatalf("local file: got %+v, want text style", got)
 	}
 	e.isDataless = true
+	readsText = func(string) (bool, error) {
+		t.Fatal("dataless file was read")
+		return false, nil
+	}
+	defer func() { readsText = isTextFile }()
 	if got := getStyle(e); got != styles.kinds["default"] {
 		t.Errorf("dataless file: got %+v, want default style (no read)", got)
 	}
