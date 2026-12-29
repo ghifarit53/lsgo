@@ -4,8 +4,6 @@ import (
 	"flag"
 	"fmt"
 	"os"
-	"path/filepath"
-	"strings"
 )
 
 func fatal(err error) {
@@ -13,10 +11,14 @@ func fatal(err error) {
 	os.Exit(1)
 }
 
-// shouldColor reports whether ANSI colors should be emitted.
+// shouldColor reports whether ANSI colors should be emitted: never with
+// NO_COLOR, always with CLICOLOR_FORCE, otherwise only when stdout is a terminal.
 func shouldColor() bool {
 	if _, ok := os.LookupEnv("NO_COLOR"); ok {
 		return false
+	}
+	if os.Getenv("CLICOLOR_FORCE") != "" && os.Getenv("CLICOLOR_FORCE") != "0" {
+		return true
 	}
 	st, err := os.Stdout.Stat()
 	if err != nil {
@@ -52,26 +54,21 @@ func main() {
 
 	// A single file: show just that entry.
 	if !st.IsDir() {
-		printIconFilename(getFileInfo(filepath.Dir(target), filepath.Base(target)))
+		e, err := statEntry(target)
+		if err != nil {
+			fatal(err)
+		}
+		printIconFilename(e)
 		return
 	}
 
-	entries, err := os.ReadDir(target)
+	entries, err := readEntries(target, *showHidden)
 	if err != nil {
 		fatal(err)
 	}
+	sortEntries(entries)
 
-	files := make([]string, 0, len(entries))
-	for _, v := range entries {
-		if *showHidden || !strings.HasPrefix(v.Name(), ".") {
-			files = append(files, v.Name())
-		}
-	}
-
-	fileInfo := createFileInfoArray(target, files)
-	sortFileInfo(fileInfo)
-
-	for _, v := range fileInfo {
-		printIconFilename(v)
+	for _, e := range entries {
+		printIconFilename(e)
 	}
 }

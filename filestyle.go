@@ -21,21 +21,22 @@ type FileStyle struct {
 	Color string
 }
 
-var fileStyle = map[string]FileStyle{
-	// default icon
-	"default": {"󰈔", White},
+// styles that depend on the kind of entry rather than its name
+var (
+	defaultStyle         = FileStyle{"󰈔", White}
+	textStyle            = FileStyle{"󰈙", White}
+	dirStyle             = FileStyle{"󰉋", Blue}
+	dirSymlinkStyle      = FileStyle{"󰉋", Cyan}
+	dirEmptyStyle        = FileStyle{"󰉖", Blue}
+	dirEmptySymlinkStyle = FileStyle{"󰉖", Cyan}
+	fileEmptyStyle       = FileStyle{"󰈤", White}
+	fileSymlinkStyle     = FileStyle{"󰌹", Cyan}
+	fileBrokenStyle      = FileStyle{"\U000F0338", Red}
+	fileExecutableStyle  = FileStyle{"", Red}
+)
 
-	// directories
-	"dir":               {"󰉋", Blue},
-	"dir_symlink":       {"󰉋", Cyan},
-	"dir_empty":         {"󰉖", Blue},
-	"dir_empty_symlink": {"󰉖", Cyan},
-
-	// files
-	"file_empty":      {"󰈤", White},
-	"file_symlink":    {"󰌹", Cyan},
-	"file_executable": {"", Red},
-
+// styles keyed by lowercased file extension (without the dot)
+var extStyle = map[string]FileStyle{
 	// programming languages
 	"c":     {"", Magenta},
 	"cpp":   {"", Blue},
@@ -49,6 +50,7 @@ var fileStyle = map[string]FileStyle{
 	"gd":    {"", Blue},
 	"go":    {"", Blue},
 	"h":     {"󰬏", Blue},
+	"hh":    {"󰬏", Blue},
 	"hpp":   {"󰬏", Blue},
 	"hs":    {"", Magenta},
 	"html":  {"", Green},
@@ -202,39 +204,43 @@ var nameStyle = map[string]FileStyle{
 	".gitmodules":    {"󰒓", Red},
 }
 
-func getStyle(info FileInfo) FileStyle {
-	key := "default"
-
-	if info.isDirectory {
-		if info.isSymlink && info.isEmpty {
-			key = "dir_empty_symlink"
-		} else if info.isSymlink {
-			key = "dir_symlink"
-		} else if info.isEmpty {
-			key = "dir_empty"
-		} else {
-			key = "dir"
+func getStyle(e Entry) FileStyle {
+	if e.isDirectory {
+		switch {
+		case e.isSymlink && e.isEmpty:
+			return dirEmptySymlinkStyle
+		case e.isSymlink:
+			return dirSymlinkStyle
+		case e.isEmpty:
+			return dirEmptyStyle
 		}
-	} else {
-		if info.isSymlink {
-			key = "file_symlink"
-		} else if info.isExecutable {
-			key = "file_executable"
-		} else if info.isEmpty {
-			key = "file_empty"
-		} else if style, ok := nameStyle[strings.ToLower(info.name)]; ok {
-			return style
-		} else if style, ok := fileStyle[info.extension]; ok && info.extension != "" {
-			return style
-		} else if isText, err := isTextFile(info.path); err == nil && isText {
-			key = "txt"
-		}
+		return dirStyle
 	}
 
-	return fileStyle[key]
+	switch {
+	case e.isBroken:
+		return fileBrokenStyle
+	case e.isSymlink:
+		return fileSymlinkStyle
+	case e.isExecutable:
+		return fileExecutableStyle
+	case e.isEmpty:
+		return fileEmptyStyle
+	}
+
+	if style, ok := nameStyle[strings.ToLower(e.name)]; ok {
+		return style
+	}
+	if style, ok := extStyle[e.extension]; ok && e.extension != "" {
+		return style
+	}
+	if isText, err := isTextFile(e.path); err == nil && isText {
+		return textStyle
+	}
+	return defaultStyle
 }
 
-func printIconFilename(info FileInfo) {
+func printIconFilename(info Entry) {
 	style := getStyle(info)
 	if !useColor {
 		fmt.Printf("%s %s\n", style.Icon, info.name)

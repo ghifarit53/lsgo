@@ -9,10 +9,11 @@ import (
 	"strings"
 )
 
-type FileInfo struct {
+type Entry struct {
 	name         string // display name (base name)
 	path         string // path used for filesystem access
 	isSymlink    bool
+	isBroken     bool // symlink whose target does not exist
 	isDirectory  bool
 	isEmpty      bool
 	size         int64
@@ -21,7 +22,7 @@ type FileInfo struct {
 }
 
 // sortFileInfo sorts directories first, then by case-insensitive name.
-func sortFileInfo(a []FileInfo) {
+func sortEntries(a []Entry) {
 	sort.Slice(a, func(i, j int) bool {
 		if a[i].isDirectory != a[j].isDirectory {
 			return a[i].isDirectory
@@ -51,52 +52,75 @@ func isTextFile(path string) (bool, error) {
 	return strings.HasPrefix(http.DetectContentType(buf[:n]), "text/"), nil
 }
 
-func getFileInfo(dir, name string) FileInfo {
-	info := FileInfo{
-		name: name,
-		path: filepath.Join(dir, name),
-	}
-
-	fi, err := os.Lstat(info.path)
-	if err != nil {
-		// unreadable file, just return name
-		return info
+// newEntry builds an Entry for name inside dir. fi must come from Lstat
+// (os.DirEntry.Info returns exactly that).
+func newEntry(dir, name string, fi os.FileInfo) Entry {
+	e := Entry{
+		name:      name,
+		path:      filepath.Join(dir, name),
+		extension: strings.ToLower(strings.TrimPrefix(filepath.Ext(name), ".")),
 	}
 
 	mode := fi.Mode()
-	info.size = fi.Size()
-	info.isDirectory = mode.IsDir()
-	info.isSymlink = mode&os.ModeSymlink != 0
-	info.isExecutable = mode.IsRegular() && mode&0111 != 0
-	info.extension = strings.ToLower(strings.TrimPrefix(filepath.Ext(name), "."))
+	e.size = fi.Size()
+	e.isDirectory = mode.IsDir()
+	e.isSymlink = mode&os.ModeSymlink != 0
+	e.isExecutable = mode.IsRegular() && mode&0111 != 0
 
-	if info.isSymlink {
+	if e.isSymlink {
 		// follow the link to find out what it points to
-		if st, err := os.Stat(info.path); err == nil {
-			info.isDirectory = st.IsDir()
-			info.size = st.Size()
+		if st, err := os.Stat(e.path); err == nil {
+			e.isDirectory = st.IsDir()
+			e.size = st.Size()
+		} else {
+			e.isBroken = true
 		}
 	}
 
-	if info.isDirectory {
+	if e.isDirectory {
 		// check emptiness by reading just 1 entry
-		if f, err := os.Open(info.path); err == nil {
+		if f, err := os.Open(e.path); err == nil {
 			if _, err := f.Readdirnames(1); err == io.EOF {
-				info.isEmpty = true
+				e.isEmpty = true
 			}
 			f.Close()
 		}
-	} else if info.size == 0 {
-		info.isEmpty = true
+	} else if !e.isBroken && e.size == 0 {
+		e.isEmpty = true
 	}
 
-	return info
+	return e
 }
 
-func createFileInfoArray(dir string, files []string) []FileInfo {
-	arr := make([]FileInfo, len(files))
-	for i, f := range files {
-		arr[i] = getFileInfo(dir, f)
+// readEntries lists dir. Hidden files are skipped unless showHidden is set.
+func readEntries(dir string, showHidden bool) ([]Entry, error) {
+	des, err := os.ReadDir(dir)
+	if err != nil {
+		return nil, err
 	}
-	return arr
+
+	entries := make([]Entry, 0, len(des))
+	for _, de := range des {
+		name := de.Name()
+		if !showHidden && strings.HasPrefix(name, ".") {
+			continue
+		}
+		fi, err := de.Info()
+		if err != nil {
+			// vanished or unreadable: show the bare name
+			entries = append(entries, Entry{name: name, path: filepath.Join(dir, name)})
+			continue
+		}
+		entries = append(entries, newEntry(dir, name, fi))
+	}
+	return entries, nil
+}
+
+// statEntry builds an Entry for a single path given on the command line.
+func statEntry(path string) (Entry, error) {
+	fi, err := os.Lstat(path)
+	if err != nil {
+		return Entry{}, err
+	}
+	return newEntry(filepath.Dir(path), filepath.Base(path), fi), nil
 }
